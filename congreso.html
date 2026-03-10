@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Congreso Internacional de Educación e Innovación Científica y Tecnológica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --gold: #c9952a;
+    --gold-light: #e8b84b;
+    --cream: #faf7f2;
+    --warm-gray: #8a8070;
+    --accent: #1a4b8c;
+    --text: #1c1c1c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,149,42,.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(26,75,140,.4) 0%, transparent 55%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,149,42,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,149,42,.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    animation: fadeUp .8s .15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,.6);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeUp .8s .25s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    animation: fadeUp .8s .35s ease both;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .hero-meta-item .label {
+    font-size: .7rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,.2);
+    align-self: center;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,.4);
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-hint svg { opacity: .5; }
+
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BIENVENIDA ── */
+  .section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+
+  .welcome {
+    background: #fff;
+    border-left: 4px solid var(--gold);
+    padding: 48px 52px;
+    position: relative;
+    box-shadow: 0 2px 40px rgba(0,0,0,.06);
+  }
+
+  .welcome::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: .15;
+    position: absolute;
+    top: -20px;
+    left: 32px;
+    line-height: 1;
+  }
+
+  .welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .welcome p {
+    line-height: 1.85;
+    color: #444;
+    font-size: .95rem;
+    margin-bottom: 14px;
+  }
+
+  .welcome p:last-child { margin-bottom: 0; }
+
+  /* ── SECTION TITLE ── */
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .sec-title span { color: var(--gold); }
+
+  .sec-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  /* ── DAYS NAV ── */
+  .days-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .day-btn {
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .05em;
+    cursor: pointer;
+    border: none;
+    background: #fff;
+    color: var(--warm-gray);
+    border-right: 1px solid #ddd;
+    transition: all .25s;
+  }
+
+  .day-btn:last-child { border-right: none; }
+
+  .day-btn.active, .day-btn:hover {
+    background: var(--navy);
+    color: var(--gold-light);
+  }
+
+  /* ── SCHEDULE ── */
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e8e0d5;
+  }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: .35;
+    line-height: 1;
+    min-width: 80px;
+  }
+
+  .day-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .day-eje {
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .schedule-table { width: 100%; border-collapse: collapse; }
+
+  .schedule-table tr { border-bottom: 1px solid #eee; }
+  .schedule-table tr:last-child { border-bottom: none; }
+
+  .schedule-table td {
+    padding: 16px 20px;
+    vertical-align: top;
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+
+  .td-time {
+    width: 160px;
+    color: var(--warm-gray);
+    font-size: .8rem;
+    letter-spacing: .04em;
+    padding-top: 18px;
+    white-space: nowrap;
+  }
+
+  .td-type {
+    width: 160px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  .tag-magistral { background: #e8f0fb; color: #1a4b8c; }
+  .tag-taller    { background: #fef3e2; color: #9a6200; }
+  .tag-plenaria  { background: #f0f7f0; color: #276527; }
+  .tag-network   { background: #fce8f3; color: #8c1a6a; }
+  .tag-cierre    { background: #f3f0fb; color: #4a1a8c; }
+  .tag-registro  { background: #f0f0f0; color: #444; }
+  .tag-inauguracion { background: #fff3f0; color: #8c2a1a; }
+  .tag-receso    { background: #f5f5f5; color: #666; }
+  .tag-clausura  { background: #fdf6e3; color: #7a5c00; }
+
+  .td-detail strong {
+    display: block;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+    font-size: .92rem;
+  }
+
+  .td-detail .ponente {
+    font-style: italic;
+    color: var(--gold);
+    font-size: .83rem;
+    margin-bottom: 6px;
+  }
+
+  .td-detail ul {
+    list-style: none;
+    margin-top: 8px;
+  }
+
+  .td-detail ul li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+    color: #555;
+    font-size: .85rem;
+  }
+
+  .td-detail ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: bold;
+  }
+
+  /* ── CERTIFICACIÓN ── */
+  .cert-section {
+    background: var(--navy);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cert-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(201,149,42,.12) 0%, transparent 60%);
+  }
+
+  .cert-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cert-inner .sec-title { color: #fff; }
+  .cert-inner .sec-title span { color: var(--gold-light); }
+
+  .cert-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .cert-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(201,149,42,.3);
+    padding: 32px 28px;
+    border-radius: 4px;
+    transition: transform .25s, background .25s;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.11);
+  }
+
+  .cert-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .cert-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .cert-card p {
+    font-size: .85rem;
+    color: rgba(255,255,255,.65);
+    line-height: 1.7;
+  }
+
+  /* ── HOURS HIGHLIGHT ── */
+  .hours-highlight {
+    text-align: center;
+    padding: 48px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    margin-top: 60px;
+  }
+
+  .hours-highlight .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .hours-highlight .label {
+    font-size: .85rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--navy);
+    opacity: .75;
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a1525;
+    padding: 40px;
+    text-align: center;
+    color: rgba(255,255,255,.4);
+    font-size: .8rem;
+    letter-spacing: .05em;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .hero-inner { padding: 60px 24px; }
+    .section { padding: 60px 24px; }
+    .welcome { padding: 32px 28px; }
+    .schedule-table, .schedule-table tbody, .schedule-table tr, .schedule-table td {
+      display: block; width: 100%;
+    }
+    .td-time { width: 100%; padding-bottom: 4px; }
+    .td-type { width: 100%; padding-bottom: 8px; }
+    .days-nav { flex-direction: column; width: 100%; }
+    .day-btn { border-right: none; border-bottom: 1px solid #ddd; }
+    .day-btn:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="badge">UGEL Santa Cruz &nbsp;·&nbsp; 2026</div>
+    <h1>I Congreso Internacional de<br><em>Educación e Innovación</em><br>Científica y Tecnológica</h1>
+    <p class="hero-sub">Ruta de trabajo y experiencia del participante</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Inicio</span>
+        <span class="value">11 de Marzo</span>
+      </div>
+      <div class="divider"></div>
+      <div class="hero-meta-item">
+        <span class="label">Clausura</span>
+        <span class="value">13 de Marzo</span>
+      </div>
+      <div class="divider"></div>
+      <div class="hero-meta-item">
+        <span class="label">Duración</span>
+        <span class="value">3 Días</span>
+      </div>
+      <div class="divider"></div>
+      <div class="hero-meta-item">
+        <span class="label">Certificación</span>
+        <span class="value">120 h. pedagógicas</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Desplazar
+  </div>
+</section>
+
+<!-- ══════════ BIENVENIDA ══════════ -->
+<div class="section">
+  <div class="welcome">
+    <h2>¡Bienvenidos, maestros y profesionales de la educación!</h2>
+    <p>Sabemos el gran esfuerzo y compromiso que representa viajar desde diversos rincones de nuestro país para acompañarnos en la jurisdicción de la UGEL Santa Cruz. Su presencia aquí refleja la verdadera vocación por mejorar la educación de nuestros estudiantes.</p>
+    <p>Por ello, hemos diseñado y estructurado con especial dedicación este congreso intensivo de 3 días. Nuestro objetivo es que su estancia sea cómoda, organizada y, sobre todo, enriquecedora. Este espacio está pensado para transformar nuestra práctica pedagógica mediante la integración de la innovación, la inteligencia artificial (IA) y la investigación científica en nuestras aulas, manteniendo siempre una mirada atenta hacia la educación inclusiva y el desarrollo integral en la educación primaria y básica.</p>
+    <p>Durante estos tres días, no solo escucharemos a grandes ponentes, sino que construiremos una comunidad de aprendizaje. Los invitamos a aprovechar cada taller, a intercambiar ideas con colegas de otras regiones y a compartir sus propias experiencias de innovación en nuestro podcast oficial durante los espacios de receso.</p>
+  </div>
+</div>
+
+<!-- ══════════ PROGRAMA ══════════ -->
+<div class="section" style="padding-top:0">
+  <h2 class="sec-title">Programa <span>Académico</span></h2>
+  <div class="sec-line"></div>
+
+  <div class="days-nav">
+    <button class="day-btn active" onclick="showDay(1,this)">Día 1 · Mié 11</button>
+    <button class="day-btn" onclick="showDay(2,this)">Día 2 · Jue 12</button>
+    <button class="day-btn" onclick="showDay(3,this)">Día 3 · Vie 13</button>
+  </div>
+
+  <!-- ─ DÍA 1 ─ -->
+  <div class="day-panel active" id="day1">
+    <div class="day-header">
+      <div class="day-number">01</div>
+      <div class="day-info">
+        <div class="day-eje">Eje Central</div>
+        <h3>Evaluación socioformativa y desarrollo del pensamiento sociocrítico</h3>
+      </div>
+    </div>
+    <table class="schedule-table">
+      <tbody>
+        <tr>
+          <td class="td-time">07:45 – 08:15</td>
+          <td class="td-type"><span class="tag tag-registro">Registro</span></td>
+          <td class="td-detail"><strong>Control de Asistencia</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">08:15 – 08:30</td>
+          <td class="td-type"><span class="tag tag-inauguracion">Acto Inaugural</span></td>
+          <td class="td-detail">
+            <strong>Presentación de ponentes y autoridades</strong>
+            <p>Dr. Sergio Tobón Tobón · Mag. Wilfredo Palomino Noa · Yhoselyn Ydrogo · Autoridades Invitadas</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">08:30 – 10:45</td>
+          <td class="td-type"><span class="tag tag-magistral">Conferencia Magistral</span></td>
+          <td class="td-detail">
+            <strong>Evaluación socioformativa y desarrollo del pensamiento sociocrítico con base en proyectos en el marco de la inteligencia artificial</strong>
+            <div class="ponente">Dr. Sergio Tobón Tobón (Colombia)</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">10:45 – 11:00</td>
+          <td class="td-type"><span class="tag tag-network">Networking & Podcast</span></td>
+          <td class="td-detail"><strong>Pausa activa / Break</strong><p>Espacio para entrevistas en el Podcast Oficial.</p></td>
+        </tr>
+        <tr>
+          <td class="td-time">11:00 – 12:00</td>
+          <td class="td-type"><span class="tag tag-magistral">Conferencia Magistral</span></td>
+          <td class="td-detail"><strong>Continuación de la ponencia principal</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">12:05 – 12:45</td>
+          <td class="td-type"><span class="tag tag-plenaria">Plenaria</span></td>
+          <td class="td-detail"><strong>Ronda de preguntas y reflexiones finales</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">12:45 – 02:30</td>
+          <td class="td-type"><span class="tag tag-receso">Receso</span></td>
+          <td class="td-detail"><strong>Tiempo libre para el almuerzo</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">02:30 – 03:45</td>
+          <td class="td-type"><span class="tag tag-taller">Taller Práctico</span></td>
+          <td class="td-detail">
+            <strong>Investigación Educativa: El docente como investigador en la EBR</strong>
+            <div class="ponente">Mag. Wilfredo Palomino Noa</div>
+            <ul>
+              <li>Diferencia entre investigación académica tradicional e investigación-acción en el aula</li>
+              <li>¿Por qué investigar nuestra propia práctica pedagógica?</li>
+              <li>Cómo identificar problemas en los aprendizajes o en la convivencia escolar</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">03:45 – 04:00</td>
+          <td class="td-type"><span class="tag tag-receso">Receso</span></td>
+          <td class="td-detail"><strong>Pausa activa / Break</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">04:00 – 04:40</td>
+          <td class="td-type"><span class="tag tag-taller">Taller Práctico</span></td>
+          <td class="td-detail">
+            <strong>Buenas prácticas docentes</strong>
+            <ul>
+              <li>Estrategias sencillas para registrar evidencias y recoger datos en el día a día</li>
+              <li>Cómo estructurar una buena práctica y experiencia de innovación para que sea replicable</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">04:40 – 05:00</td>
+          <td class="td-type"><span class="tag tag-cierre">Cierre de Jornada</span></td>
+          <td class="td-detail"><strong>Ronda de preguntas y reflexiones finales</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─ DÍA 2 ─ -->
+  <div class="day-panel" id="day2">
+    <div class="day-header">
+      <div class="day-number">02</div>
+      <div class="day-info">
+        <div class="day-eje">Eje Central</div>
+        <h3>Inteligencia Artificial y Competencias de Ciencia y Tecnología (CyT)</h3>
+      </div>
+    </div>
+    <table class="schedule-table">
+      <tbody>
+        <tr>
+          <td class="td-time">08:30 – 10:45</td>
+          <td class="td-type"><span class="tag tag-magistral">Conferencia Magistral</span></td>
+          <td class="td-detail">
+            <strong>Inteligencia Artificial en la Educación (IAE)</strong>
+            <div class="ponente">Dr. Sergio Tobón Tobón (Colombia)</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">10:45 – 11:00</td>
+          <td class="td-type"><span class="tag tag-network">Networking & Podcast</span></td>
+          <td class="td-detail"><strong>Pausa activa / Break</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">11:00 – 12:00</td>
+          <td class="td-type"><span class="tag tag-magistral">Conferencia Magistral</span></td>
+          <td class="td-detail"><strong>Continuación de la ponencia principal</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">12:05 – 12:45</td>
+          <td class="td-type"><span class="tag tag-plenaria">Plenaria</span></td>
+          <td class="td-detail"><strong>Ronda de preguntas y reflexiones finales</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">12:45 – 02:30</td>
+          <td class="td-type"><span class="tag tag-receso">Receso</span></td>
+          <td class="td-detail"><strong>Tiempo libre para el almuerzo</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">02:30 – 03:40</td>
+          <td class="td-type"><span class="tag tag-taller">Taller Práctico</span></td>
+          <td class="td-detail">
+            <strong>Desarrollo de Competencias de CyT según el CNEB</strong>
+            <div class="ponente">Mag. Wilfredo Palomino Noa</div>
+            <ul>
+              <li>Las competencias asociadas al área de Ciencia y Tecnología</li>
+              <li>Desmitificando el método científico en la escuela: de la teoría a la curiosidad natural del estudiante</li>
+              <li>¿Qué buscan los científicos cuando investigan?</li>
+              <li>¿Qué es lo que buscamos desarrollar con las competencias de CyT?</li>
+              <li>Estrategias didácticas (EBR y adaptación EBE) para promover la indagación y el diseño de soluciones tecnológicas</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">03:40 – 04:15</td>
+          <td class="td-type"><span class="tag tag-receso">Receso</span></td>
+          <td class="td-detail"><strong>Pausa activa / Break</strong><p style="font-size:.8rem;color:#888;margin-top:4px">Se ha fusionado el horario para dar un descanso adecuado.</p></td>
+        </tr>
+        <tr>
+          <td class="td-time">04:15 – 04:45</td>
+          <td class="td-type"><span class="tag tag-taller">Taller Práctico</span></td>
+          <td class="td-detail">
+            <strong>Articulación y Evaluación Formativa en CyT</strong>
+            <ul>
+              <li>Cómo evaluar ambas competencias utilizando rúbricas alineadas a los estándares de aprendizaje del CNEB</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">04:45 – 05:00</td>
+          <td class="td-type"><span class="tag tag-cierre">Cierre de Jornada</span></td>
+          <td class="td-detail"><strong>Ronda de preguntas y cierre de la jornada</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─ DÍA 3 ─ -->
+  <div class="day-panel" id="day3">
+    <div class="day-header">
+      <div class="day-number">03</div>
+      <div class="day-info">
+        <div class="day-eje">Eje Central</div>
+        <h3>Pensamiento Crítico y Aplicación Tecnológica</h3>
+      </div>
+    </div>
+    <table class="schedule-table">
+      <tbody>
+        <tr>
+          <td class="td-time">08:30 – 10:45</td>
+          <td class="td-type"><span class="tag tag-magistral">Conferencia Magistral</span></td>
+          <td class="td-detail">
+            <strong>Inteligencia Artificial en la Educación (IAE)</strong>
+            <div class="ponente">Joselyn Yeseth Ydrogo Fernández</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-time">10:45 – 11:00</td>
+          <td class="td-type"><span class="tag tag-network">Networking & Podcast</span></td>
+          <td class="td-detail"><strong>Pausa activa / Break</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">11:00 – 12:00</td>
+          <td class="td-type"><span class="tag tag-magistral">Conferencia Magistral</span></td>
+          <td class="td-detail"><strong>Continuación de la ponencia principal</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">12:05 – 12:45</td>
+          <td class="td-type"><span class="tag tag-plenaria">Plenaria</span></td>
+          <td class="td-detail"><strong>Ronda de preguntas y reflexiones finales</strong></td>
+        </tr>
+        <tr>
+          <td class="td-time">12:45</td>
+          <td class="td-type"><span class="tag tag-clausura">Acto Protocolar</span></td>
+          <td class="td-detail"><strong>Clausura del evento</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ CERTIFICACIÓN ══════════ -->
+<section class="cert-section">
+  <div class="cert-inner">
+    <h2 class="sec-title">Requisitos para <span>Certificación</span></h2>
+    <div class="sec-line"></div>
+    <div class="cert-cards">
+      <div class="cert-card">
+        <div class="cert-icon">📋</div>
+        <h4>Asistencia</h4>
+        <p>Cumplir con un mínimo del <strong style="color:var(--gold-light)">80%</strong> de participación en las fases presenciales del congreso.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📝</div>
+        <h4>Producto Final</h4>
+        <p>Elaborar de manera autónoma una <strong style="color:var(--gold-light)">Unidad de Aprendizaje</strong> que integre una competencia curricular y el uso de una herramienta de IA.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✅</div>
+        <h4>Validación</h4>
+        <p>El producto final deberá ser <strong style="color:var(--gold-light)">visado y aprobado</strong> por los especialistas de la UGEL.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <h4>Reconocimiento</h4>
+        <p>Los mejores trabajos podrán formar parte del <strong style="color:var(--gold-light)">Repositorio Digital</strong> del Congreso.</p>
+      </div>
+    </div>
+    <div class="hours-highlight">
+      <div class="num">120</div>
+      <div class="label">Horas Pedagógicas · Válidas para el Escalafón Docente</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p><strong>I Congreso Internacional de Educación e Innovación Científica y Tecnológica</strong></p>
+  <p style="margin-top:8px">UGEL Santa Cruz &nbsp;·&nbsp; 11–13 de Marzo 2026</p>
+</footer>
+
+<script>
+  function showDay(n, btn) {
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('day' + n).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
